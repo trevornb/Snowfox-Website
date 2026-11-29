@@ -8,7 +8,10 @@ There is no root `index.html`. The document is `src/routes/__root.tsx`. The home
 
 ```bash
 npm install
+node scripts/unpack-media.mjs
 ```
+
+The photographs are packed as base64 in `media-src`. That command writes them back to `public/media` and `public/og.jpg`. Run it before `npm run dev` or the pictures will be missing.
 
 ## Run
 
@@ -43,8 +46,7 @@ npm run build
 - Rum and Whiskey are marked coming soon.
 - Checkout depends on the Shopify store. If that store is password-locked or out of stock, the cart will not complete a purchase.
 - The blue vodka photos still have the original blue-to-white fade. A request to remove a green-yellow cast in that fade was not finished.
-- No merch shop is wired, even though tee and towel images are in `public/media`.
-- This copy was not pushed to GitHub. The machine that packed it had no GitHub login, so `main` was not touched.
+- No merch shop is wired, even though tee and towel images are in `public/media` after unpack.
 
 ## Where things live
 
@@ -61,4 +63,5 @@ npm run build
 | `src/content.ts` | Copy, sizes, provinces |
 | `src/shopify.ts` | Prices, variant ids, cart links |
 | `src/styles.css` | Look |
-| `public/media` | Photographs |
+| `public/media` | Photographs, after `node scripts/unpack-media.mjs` |
+| `media-src` | Those same photographs, packed so they could be pushed |
