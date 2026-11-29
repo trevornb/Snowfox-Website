@@ -270,7 +270,9 @@ function BottleSection() {
           ))}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <p className="font-display text-4xl text-ice">{money(offer.price)}</p>
+          {typeof offer.price === "number" ? (
+            <p className="font-display text-4xl text-ice">{money(offer.price)}</p>
+          ) : null}
           <a className="btn btn-ice" href={buyHref(vodkaProduct.handle, size)}>
             Buy {offer.label}
           </a>
